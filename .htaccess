@@ -1,0 +1,45 @@
+# Apache redirects and security headers.
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep existing public WordPress page addresses.
+    RewriteRule ^hinnapaering(?:\.html)?/?$ /kontakt/#paring [R=301,L,NE]
+
+    # Redirect file-style links only for direct browser requests.
+    RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])" [NC]
+    RewriteRule ^index\.html$ / [R=301,L]
+
+    RewriteCond %{THE_REQUEST} "\s/+(?:teenused|tehtud-tood|kontakt|privaatsus)\.html(?:[?\s])" [NC]
+    RewriteRule ^(teenused|tehtud-tood|kontakt|privaatsus)\.html$ /$1/ [R=301,L]
+
+    RewriteRule ^(teenused|tehtud-tood|kontakt|privaatsus)$ /$1/ [R=301,L]
+
+    # Serve the existing HTML files without exposing the extension in the URL.
+    RewriteRule ^(teenused|tehtud-tood|kontakt|privaatsus)/$ $1.html [END]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Revalidate HTML so browsers discover new stylesheet and script versions.
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ m#^v=[0-9a-f]{16}$#"
+    </FilesMatch>
+    <FilesMatch "\.(webp|png)$">
+        Header set Cache-Control "public, max-age=2592000" "expr=%{QUERY_STRING} =~ m#^v=[0-9a-f]{16}$#"
+    </FilesMatch>
+    Header onsuccess unset X-Content-Type-Options
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    # Scripts and content come from this site. Inline styles support reveal delays.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+    # Start with one day; no includeSubDomains or preload during staging.
+    Header always set Strict-Transport-Security "max-age=86400"
+</IfModule>

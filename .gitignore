@@ -1,0 +1,19 @@
+# Generated deployment archive
+deployment/
+
+# Private runtime configuration and credentials
+.env
+.env.*
+!.env.example
+private/
+turnstile.json
+limits.json
+*.pem
+*.key
+*.log
+
+# Original photographs (not part of the public website assets)
+assets/Remondilahendused_pildid/
+
+# Local tools
+__pycache__/

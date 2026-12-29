@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="et">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta
+            name="description"
+            content="Küsi ehitus- või remonditööde hinnapakkumist. Helista +372 5349 8928, kirjuta info@remondilahendused.ee või saada päring kontaktivormi kaudu."
+        />
+        <title>Kontakt | Remondilahendused</title>
+        <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+        <link rel="stylesheet" href="/assets/style.css" />
+        <script src="/assets/site.js" defer></script>
+        <script src="/assets/contact.js" defer></script>
+    </head>
+    <body>
+        <a class="skip" href="#sisu">Liigu sisu juurde</a>
+        <header>
+            <div class="wrap header-inner">
+                <a class="brand header-brand" href="/">
+                    <span class="brand-mark" aria-hidden="true">
+                        <img src="/assets/logo-original.png" alt="" width="850" height="300" />
+                    </span>
+                    <span class="brand-name">
+                        Remondilahendused
+                        <span class="brand-tagline">ÜLDEHITUS JA REMONT</span>
+                    </span>
+                </a>
+                <button class="menu-toggle" hidden aria-expanded="false" aria-controls="main-nav">
+                    <span class="sr-only">Menüü</span>
+                    <span class="menu-icon" aria-hidden="true"></span>
+                </button>
+                <nav id="main-nav" aria-label="Peamenüü">
+                    <a href="/">Avaleht</a>
+                    <a href="/teenused.html">Teenused</a>
+                    <a href="/tehtud-tood.html">Tehtud tööd</a>
+                    <a class="button small" href="/kontakt.html#paring">
+                        Küsi hinnapakkumist
+                        <svg
+                            class="link-arrow"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <path d="M7 17L17 7M7 7H17V17" />
+                        </svg>
+                    </a>
+                </nav>
+            </div>
+        </header>
+        <main id="sisu">
+            <section class="page-intro wrap">
+                <p class="eyebrow">VÕTA ÜHENDUST</p>
+                <h1>Räägime sinu plaanist.</h1>
+                <p class="lead">Saada oma töösoov või võta meiega otse ühendust.</p>
+            </section>
+            <section class="wrap contact section">
+                <aside>
+                    <p class="eyebrow">KONTAKTANDMED</p>
+                    <h2>Iga projekt algab vestlusest.</h2>
+                    <dl>
+                        <dt>E-post</dt>
+                        <dd>
+                            <a href="mailto:info@remondilahendused.ee">
+                                <svg class="mobile-only" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 5h18v14H3z M3 6l9 7 9-7" />
+                                </svg>
+                                info@remondilahendused.ee
+                            </a>
+                        </dd>
+                        <dt>Telefon</dt>
+                        <dd>
+                            <a href="tel:+37253498928">
+                                <svg class="mobile-only" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 7V5c0-1 1-2 2-2Z" />
+                                </svg>
+                                +372 5349 8928
+                            </a>
+                        </dd>
+                        <dt>Ettevõte</dt>
+                        <dd>Kriskim OÜ</dd>
+                    </dl>
+                </aside>
+                <div id="paring" class="form-panel">
+                    <h2>Küsi hinnapakkumist</h2>
+                    <form id="contact-form" aria-describedby="privacy-note contact-status">
+                        <fieldset disabled>
+                            <legend class="sr-only">Hinnapäring</legend>
+                            <label class="contact-trap" aria-hidden="true">
+                                Jäta see väli tühjaks
+                                <input name="website" tabindex="-1" autocomplete="off" />
+                            </label>
+                            <div class="form-grid">
+                                <label>
+                                    Nimi *
+                                    <input
+                                        name="name"
+                                        autocomplete="name"
+                                        maxlength="100"
+                                        required
+                                    />
+                                </label>
+                                <label>
+                                    E-post *
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        autocomplete="email"
+                                        maxlength="254"
+                                        required
+                                    />
+                                </label>
+                                <label>
+                                    Telefon
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        autocomplete="tel"
+                                        maxlength="30"
+                                    />
+                                </label>
+                                <label>
+                                    Objekti asukoht
+                                    <input name="location" maxlength="200" />
+                                </label>
+                            </div>
+                            <label>
+                                Töö kirjeldus *
+                                <textarea
+                                    name="message"
+                                    rows="6"
+                                    maxlength="5000"
+                                    required
+                                    placeholder="Kirjelda tööde mahtu ja soovitud ajakava."
+                                ></textarea>
+                            </label>
+                            <button class="button" type="submit">Saada päring</button>
+                        </fieldset>
+                        <p class="form-privacy-note" id="privacy-note">
+                            Päringute andmete kasutamise kohta loe
+                            <a href="/privaatsus.html">privaatsusteabest</a>
+                            .
+                        </p>
+                        <p
+                            id="contact-status"
+                            class="contact-status"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></p>
+                        <noscript>
+                            <p>
+                                Vormi saatmiseks on vaja JavaScripti. Võid saata päringu ka
+                                e-postiga.
+                            </p>
+                        </noscript>
+                    </form>
+                    <a class="text-link" href="mailto:info@remondilahendused.ee">
+                        Saada päring e-postiga
+                        <svg
+                            class="link-arrow"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <path d="M7 17L17 7M7 7H17V17" />
+                        </svg>
+                    </a>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <div class="wrap footer-grid">
+                <div>
+                    <a class="brand" href="/">
+                        Remondilahendused
+                        <span>ÜLDEHITUS JA REMONT</span>
+                    </a>
+                    <p>Ehitus- ja remondilahendused sinu kodule.</p>
+                </div>
+                <nav aria-label="Jaluse menüü">
+                    <a href="/">Avaleht</a>
+                    <a href="/teenused.html">Teenused</a>
+                    <a href="/tehtud-tood.html">Tehtud tööd</a>
+                    <a href="/privaatsus.html">Privaatsus</a>
+                </nav>
+                <div>
+                    <a href="mailto:info@remondilahendused.ee">info@remondilahendused.ee</a>
+                    <a href="tel:+37253498928">+372 5349 8928</a>
+                </div>
+            </div>
+            <div class="wrap copyright">© 2026 Kriskim OÜ · Remondilahendused</div>
+        </footer>
+    </body>
+</html>
